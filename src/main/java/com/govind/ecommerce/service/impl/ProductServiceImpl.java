@@ -112,6 +112,7 @@ public class ProductServiceImpl implements ProductService {
 
         return productRepository.save(existingProduct);
     }
+
     @Override
     public Product findProductById(Long productId) throws ProductException {
 

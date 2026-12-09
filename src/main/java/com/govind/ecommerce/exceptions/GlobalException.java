@@ -23,13 +23,13 @@ public class GlobalException {
     }
 
 @ExceptionHandler(ProductException.class)
-public ResponseEntity<ErrorDetails> ProductExceptionHandler(SellerException se, WebRequest req)
+public ResponseEntity<ErrorDetails> ProductExceptionHandler(ProductException se, WebRequest req)
 {
     ErrorDetails errorDetails = new ErrorDetails();
     errorDetails.setError(se.getMessage());
     errorDetails.setDetails(req.getDescription(false));
     errorDetails.setTimestamp(LocalDateTime.now());
-    return new ResponseEntity<>(errorDetails, HttpStatus.BAD_REQUEST);
+    return new ResponseEntity<>(errorDetails, HttpStatus.NOT_FOUND);
 }
 
 }
