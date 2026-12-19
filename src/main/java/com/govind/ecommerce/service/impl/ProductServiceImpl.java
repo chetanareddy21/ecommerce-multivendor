@@ -116,8 +116,8 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public Product findProductById(Long productId) throws ProductException {
 
-        return productRepository.findById(productId).orElseThrow(()->
-                new ProductException("product not found with id" +productId));
+        return productRepository.findById(productId)
+                .orElseThrow(() -> new ProductException("Product not found with id: " + productId));
     }
 
     @Override

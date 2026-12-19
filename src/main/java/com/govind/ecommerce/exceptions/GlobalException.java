@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.time.LocalDateTime;
 
@@ -30,6 +31,16 @@ public ResponseEntity<ErrorDetails> ProductExceptionHandler(ProductException se,
     errorDetails.setDetails(req.getDescription(false));
     errorDetails.setTimestamp(LocalDateTime.now());
     return new ResponseEntity<>(errorDetails, HttpStatus.NOT_FOUND);
+}
+
+@ExceptionHandler(MethodArgumentTypeMismatchException.class)
+public ResponseEntity<ErrorDetails> MethodArgumentMismatch(MethodArgumentTypeMismatchException se, WebRequest req)
+{
+    ErrorDetails errorDetails = new ErrorDetails();
+        errorDetails.setError("Invalid value "+se.getValue()+" for parameter "+se.getName());
+    errorDetails.setDetails(req.getDescription(false));
+    errorDetails.setTimestamp(LocalDateTime.now());
+    return new ResponseEntity<>(errorDetails, HttpStatus.BAD_REQUEST);
 }
 
 }
